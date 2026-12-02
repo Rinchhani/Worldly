@@ -91,7 +91,7 @@ router.post(
     body('category').optional().isIn(['research', 'economic_analysis', 'demographic_study', 'field_trip', 'general']),
     body('priority').optional().isIn(['low', 'medium', 'high', 'urgent']),
     body('status').optional().isIn(['pending', 'in_progress', 'completed']),
-    body('dueDate').optional({ nullable: true }).isISO8601().toDate(),
+    body('dueDate').optional({ nullable: true, checkFalsy: true }).isISO8601().toDate(),
   ]),
   async (req, res, next) => {
     try {
@@ -132,7 +132,7 @@ router.put(
     body('category').optional().isIn(['research', 'economic_analysis', 'demographic_study', 'field_trip', 'general']),
     body('priority').optional().isIn(['low', 'medium', 'high', 'urgent']),
     body('status').optional().isIn(['pending', 'in_progress', 'completed']),
-    body('dueDate').optional({ nullable: true }),
+    body('dueDate').optional({ nullable: true, checkFalsy: true }),
   ]),
   async (req, res, next) => {
     try {

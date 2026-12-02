@@ -37,7 +37,7 @@ router.get('/', async (req, res, next) => {
 router.post('/:countryId', async (req, res, next) => {
   try {
     const countryId = req.params.countryId.toLowerCase();
-    const { notes } = req.body;
+    const { notes } = req.body || {};
 
     const existing = await Bookmark.findOne({
       user: req.user._id,

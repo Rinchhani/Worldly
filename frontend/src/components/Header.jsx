@@ -172,6 +172,14 @@ export default function Header() {
                     </div>
                   </div>
                   <Link
+                    to="/profile"
+                    onClick={() => setUserDropdown(false)}
+                    className="flex items-center gap-2 px-3 py-2 text-label-md text-on-surface hover:bg-surface-container-low transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">account_circle</span>
+                    <span>Profile &amp; Insignia</span>
+                  </Link>
+                  <Link
                     to="/tasks"
                     onClick={() => setUserDropdown(false)}
                     className="flex items-center gap-2 px-3 py-2 text-label-md text-on-surface hover:bg-surface-container-low transition-colors"

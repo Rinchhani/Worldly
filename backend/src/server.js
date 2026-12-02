@@ -21,8 +21,11 @@ const PORT = process.env.PORT || 5000;
 // Enable CORS for frontend
 const allowedOrigins = [
   process.env.CLIENT_URL || 'http://localhost:5173',
+  'https://worldly-drab.vercel.app',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
 ];
 
 app.use(
@@ -49,8 +52,23 @@ if (process.env.NODE_ENV !== 'production') {
   app.use(morgan('dev'));
 }
 
+// Explicit Request Logger for API Auditing
+app.use((req, res, next) => {
+  console.log(`📥 [API Ingress] ${req.method} ${req.originalUrl}`);
+  next();
+});
+
 // Health check endpoint
 app.get('/api/health', (req, res) => {
+  res.json({
+    status: 'online',
+    timestamp: new Date().toISOString(),
+    service: 'WORLDLY Global Explorer & Atlas Backend',
+    version: '1.0.0',
+  });
+});
+
+app.get('/health', (req, res) => {
   res.json({
     status: 'online',
     timestamp: new Date().toISOString(),
@@ -95,12 +113,19 @@ app.get('/', (req, res) => {
   });
 });
 
-// API Routes Mounting
+// API Routes Mounting (standard /api prefix)
 app.use('/api/auth', authRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/countries', countryRoutes);
 app.use('/api/bookmarks', bookmarkRoutes);
 app.use('/api/quiz', quizRoutes);
+
+// Resilient fallback mounts (in case client requests /auth, /tasks, etc. directly)
+app.use('/auth', authRoutes);
+app.use('/tasks', taskRoutes);
+app.use('/countries', countryRoutes);
+app.use('/bookmarks', bookmarkRoutes);
+app.use('/quiz', quizRoutes);
 
 // 404 Handler for undefined routes
 app.use((req, res, next) => {
@@ -130,4 +155,3 @@ const startServer = async () => {
 };
 
 startServer();
-

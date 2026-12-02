@@ -11,6 +11,8 @@ import ComparePage from './pages/ComparePage';
 import TasksPage from './pages/TasksPage';
 import QuizPage from './pages/QuizPage';
 import SavedPage from './pages/SavedPage';
+import AuthPage from './pages/AuthPage';
+import ProfilePage from './pages/ProfilePage';
 
 export default function App() {
   return (
@@ -26,6 +28,10 @@ export default function App() {
               <Route path="/tasks" element={<TasksPage />} />
               <Route path="/quiz" element={<QuizPage />} />
               <Route path="/saved" element={<SavedPage />} />
+              <Route path="/login" element={<AuthPage initialMode="login" />} />
+              <Route path="/signup" element={<AuthPage initialMode="signup" />} />
+              <Route path="/register" element={<AuthPage initialMode="signup" />} />
+              <Route path="/profile" element={<ProfilePage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
             <BottomNav />

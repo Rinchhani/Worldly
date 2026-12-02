@@ -3,10 +3,10 @@ import { useAtlas } from '../context/AtlasContext';
 import { countryDatabase } from '../data/countries';
 
 export default function SavedPage() {
-  const { savedCountryKeys, toggleBookmark, selectCountry, showToast } = useAtlas();
+  const { savedCountryKeys, toggleBookmark, selectCountry, showToast, countries } = useAtlas();
 
   const savedList = Array.from(savedCountryKeys)
-    .map((k) => countryDatabase[k])
+    .map((k) => (countries && countries[k]) || countryDatabase[k])
     .filter(Boolean);
 
   function exportNotes() {

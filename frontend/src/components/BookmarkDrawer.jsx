@@ -3,7 +3,7 @@ import { useAtlas } from '../context/AtlasContext';
 import { countryDatabase } from '../data/countries';
 
 export default function BookmarkDrawer() {
-  const { bookmarkDrawerOpen, toggleBookmarkDrawer, savedCountryKeys, selectCountry, showToast } = useAtlas();
+  const { bookmarkDrawerOpen, toggleBookmarkDrawer, savedCountryKeys, selectCountry, showToast, countries } = useAtlas();
 
   function exportNotes() {
     const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(Array.from(savedCountryKeys)));
@@ -17,7 +17,7 @@ export default function BookmarkDrawer() {
   }
 
   const savedList = Array.from(savedCountryKeys)
-    .map((k) => countryDatabase[k])
+    .map((k) => (countries && countries[k]) || countryDatabase[k])
     .filter(Boolean);
 
   return (

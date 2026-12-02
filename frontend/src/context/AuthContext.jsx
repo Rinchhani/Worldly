@@ -37,8 +37,9 @@ export function AuthProvider({ children }) {
       localStorage.setItem('worldly_token', res.token);
       setToken(res.token);
       setUser(res.user);
-      return res.user;
+      return res;
     }
+    return res;
   }, []);
 
   const register = useCallback(async (name, email, password) => {
@@ -47,12 +48,22 @@ export function AuthProvider({ children }) {
       localStorage.setItem('worldly_token', res.token);
       setToken(res.token);
       setUser(res.user);
+      return res;
+    }
+    return res;
+  }, []);
+
+  const updateProfile = useCallback(async (payload) => {
+    const res = await authAPI.updateProfile(payload);
+    if (res.success && res.user) {
+      setUser((prev) => ({ ...prev, ...res.user }));
       return res.user;
     }
   }, []);
 
   const logout = useCallback(() => {
     localStorage.removeItem('worldly_token');
+    localStorage.removeItem('token');
     setToken(null);
     setUser(null);
   }, []);
@@ -68,6 +79,7 @@ export function AuthProvider({ children }) {
         setAuthModalOpen,
         login,
         register,
+        updateProfile,
         logout,
       }}
     >
